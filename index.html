@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart Whiteboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>Smart Whiteboard</h1>
+    <p>Hybrid AI Handwriting Recognition</p>
+  </header>
+
+  <!-- MAIN LAYOUT -->
+  <main class="container">
+
+    <!-- LEFT : WHITEBOARD -->
+    <section class="board">
+      <canvas id="canvas"></canvas>
+    </section>
+
+    <!-- RIGHT : OUTPUT -->
+    <section class="output">
+
+      <h2>📝 Converted Text</h2>
+      <div id="textOutput">Handwritten text will appear here...</div>
+
+      <!-- AI TOGGLE -->
+      <label class="ai-toggle">
+        <input type="checkbox" id="aiToggle" checked />
+        ✨ AI-Enhanced Decoding
+      </label>
+
+      <h2>🖼 Stored Drawings</h2>
+      <div id="imageOutput"></div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER CONTROLS -->
+  <footer>
+    <button onclick="setMode('text')">✍️ Text Mode</button>
+    <button onclick="setMode('draw')">🖼 Drawing Mode</button>
+    <button onclick="undoLast()">↩ Undo</button>
+    <button onclick="recognizeText()">🧠 Decode Text</button>
+    <button onclick="exportPDF()">📄 Export PDF</button>
+    <button onclick="storeDrawing()">💾 Store Drawing</button>
+    <button onclick="clearText()">🗑 Clear Text</button>
+    <button onclick="clearStoredImages()">🗑 Clear Stored Images</button>
+    <button onclick="clearBoard()">Clear Board</button>
+    
+  </footer>
+
+  <!-- OCR LIBRARY -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+  <!-- PDF JS COVERTER -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- MAIN SCRIPT -->
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,150 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #0f172a;
+  color: #e5e7eb;
+  height: 100vh;
+}
+
+/* ================= HEADER ================= */
+header {
+  text-align: center;
+  padding: 14px;
+  background: #020617;
+  border-bottom: 1px solid #1e293b;
+}
+
+header h1 {
+  font-size: 24px;
+}
+
+header p {
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+/* ================= LAYOUT ================= */
+.container {
+  display: flex;
+  height: calc(100vh - 130px); /* header + footer */
+}
+
+/* ================= BOARD ================= */
+.board {
+  flex: 2;
+  background: #020617;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+canvas {
+  width: 95%;
+  height: 95%;
+  background: white;
+  border-radius: 10px;
+  touch-action: none;
+}
+
+/* ================= OUTPUT PANEL ================= */
+.output {
+  flex: 1;
+  padding: 16px;
+  border-left: 1px solid #1e293b;
+  overflow-y: auto;
+  background: #020617;
+}
+
+.output h2 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+/* ================= TEXT OUTPUT ================= */
+#textOutput {
+  min-height: 120px;
+  padding: 10px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: 1px solid #1e293b;
+  background: #020617;
+  color: #38bdf8;
+}
+
+/* ================= STORED IMAGES ================= */
+.image-item {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.image-item img {
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid #1e293b;
+  background: white;
+}
+
+/* DELETE (X) BUTTON */
+.image-item button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 10;
+
+  width: 30px;
+  height: 30px;
+
+  background: rgba(239, 68, 68, 0.95);
+  color: white;
+
+  border: 2px solid white;
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.image-item button:hover {
+  background: #dc2626;
+  transform: scale(1.1);
+}
+
+/* ================= FOOTER ================= */
+footer {
+  text-align: center;
+  padding: 10px;
+  background: #020617;
+  border-top: 1px solid #1e293b;
+}
+
+button {
+  background: #38bdf8;
+  border: none;
+  padding: 8px 14px;
+  margin: 4px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0ea5e9;
+}
+
+/* ================= STATES ================= */
+.loading {
+  color: #facc15;
+  font-style: italic;
+}
